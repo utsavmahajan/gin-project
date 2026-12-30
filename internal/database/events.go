@@ -16,7 +16,7 @@ type Event struct {
 	Name        string `json:"name" binding:"required,min=3"`
 	Description string `json:"description" binding:"required,min=10"`
 	Date        string `json:"date" binding:"required,datetime=2006-01-02"`
-	Location    string `json:"location" binding:"required, min=3"`
+	Location    string `json:"location" binding:"required,min=3"`
 }
 
 func (m *EventModel) Insert(event *Event) error{
@@ -60,7 +60,7 @@ func (m *EventModel) Get(id int)(*Event,error){
 	defer cancel()
 	query := "SELECT * FROM events WHERE id = $1"
 	var event Event
-	err := m.DB.QueryRowContext(ctx,query,id).Scan(&event.Id,&event.Name,&event.Owner_id,&event.Description,&event.Date,&event.Location)
+	err := m.DB.QueryRowContext(ctx,query,id).Scan(&event.Id,&event.Owner_id,&event.Name,&event.Description,&event.Date,&event.Location)
 	if err != nil{
 		if err == sql.ErrNoRows{
 			return nil,nil

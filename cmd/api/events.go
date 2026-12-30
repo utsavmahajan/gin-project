@@ -133,6 +133,7 @@ func (app *application) addAttendeeToEvent(c *gin.Context){
 	}
 	if event == nil{
 		c.JSON(http.StatusNotFound,gin.H{"error":"Event Not Found"})
+		return
 	}
 	userToAdd , err := app.models.Users.Get(userId)
 	if err != nil{
@@ -141,6 +142,7 @@ func (app *application) addAttendeeToEvent(c *gin.Context){
 	}
 	if userToAdd == nil{
 		c.JSON(http.StatusNotFound,gin.H{"error":"User Not Found"})
+		return
 	}
 
 	user := app.GetUserFromContext(c)
@@ -191,7 +193,7 @@ func (app *application) deleteAttendeeFromEvent(c *gin.Context){
 		c.JSON(http.StatusBadRequest,gin.H{"error":"Invalid event id"})
 		return
 	}
-	userId, err := strconv.Atoi(c.Param("id"))
+	userId, err := strconv.Atoi(c.Param("userId"))
 	if err != nil{
 		c.JSON(http.StatusBadRequest,gin.H{"error":"Invalid User id"})
 		return
